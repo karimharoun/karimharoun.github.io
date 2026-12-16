@@ -64,6 +64,7 @@ html:not([data-theme=dark]) #light-toggle svg:last-child,
 html[data-theme=dark] #light-toggle svg:first-child { display: none; }
 
 .post-header { margin-bottom: 1rem; }
+.about-page p { text-align: justify; hyphens: auto; }
 .profile img { display: block; height: auto; }
 .profile .address {
   margin: .5rem 0;
@@ -78,7 +79,7 @@ details[open] summary { margin-bottom: .5rem; }
 .research {
   p { clear: right; }
   .research-focus { display: flow-root; }
-  .continuation { display: block; clear: both; padding-top: 0.5rem; }
+  .continuation { display: block; clear: both; padding-top: 1rem; }
   &::after { content: ""; display: block; clear: both; }
   .research-overview {
     float: left;
