@@ -21,7 +21,9 @@ Ouvrir [localhost:4000](http://localhost:4000/). La commande
 - **About** — `index.html` contient le portrait, les liens, le sous-titre, l’annonce de la rubrique news et les paragraphes de présentation.
   Le champ `research_figure` indique le SVG affiché sous Research et `research_figure_pdf` le PDF qui s’ouvre au clic.
   Pour modifier le schéma, remplace le PDF et son export SVG dans `assets/files/`. Si tu les renommes, mets à jour les deux chemins dans `index.html`.
-- **Research** — `_includes/background.html` et `_includes/interests.html` alimentent aussi les rubriques Bio et Research de l'accueil.
+- **Research** — Les quatre billets et leur sommaire se trouvent dans `research.html`. Le schéma d’ouverture reprend celui de l’accueil.
+  Dans chaque appel à `research-figure.html`, laisse `image=""` pour afficher le cadre ou indique un chemin comme `image="/assets/files/schema.svg"` et ajoute `alt="Description du schéma"`. Le champ `caption` contient la légende.
+  Les textes Bio et Research de l’accueil restent dans `_includes/background.html` et `_includes/interests.html`.
 - **Resume** — `_data/cv.yml` regroupe le CV.
 - **Teaching** — `_data/courses.yml` définit les titres et l'ordre. Chaque cours possède un fichier dans `_includes/courses/` dont le nom correspond au champ `slug`.
 - **Publications** — Dans `_data/publications.yml`, utiliser `selected: true` pour afficher une référence sur l'accueil. Les entrées sont regroupées par année dans l'ordre du fichier. Le champ `figure` accepte le chemin d’une illustration. Avec `figure: null` ou sans ce champ, un cadre avec une icône apparaît. Avec `figure: false` (sans guillemets), le cadre et l’icône disparaissent et le texte reste à la même place.

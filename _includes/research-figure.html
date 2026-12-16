@@ -1,0 +1,6 @@
+<figure class="research-figure">
+  {% assign illustration = include.image | default: nil %}
+  {% assign description = include.alt | default: include.title %}
+  {% include figure.html image=illustration alt=description %}
+  <figcaption><strong>{{ include.title | escape }}.</strong> {{ include.caption | escape }}</figcaption>
+</figure>

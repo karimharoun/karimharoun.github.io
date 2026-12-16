@@ -3,5 +3,365 @@ layout: page
 title: Research
 nav_order: 4
 ---
-{% include background.html %}
-{% include interests.html %}
+<div class="research-page">
+  <p>
+    How much detail can you remove from a photograph of a bicycle? If I only need to
+    tell whether there’s a bike in the picture, you can blur the spokes almost beyond recognition.
+    Ask me to count them, though, and I’d quite like those pixels back.
+  </p>
+  <p>
+    During my PhD, I studied how Vision Transformers could adapt their computation to each
+    image. Along the way, I came to see compression as a way of probing a network.
+    When removing a handful of tokens changes a prediction, I want to know what those tokens
+    carried, which neurons used that information and whether the model could recover it.
+    Those questions connect the four directions I explore below.
+  </p>
+
+  {% assign home = site.pages | where: 'layout', 'about' | first %}
+  <a class="research-map" href="{{ home.research_figure_pdf | relative_url }}" target="_blank" rel="noopener">
+    <img class="rounded" src="{{ home.research_figure | relative_url }}" width="971" height="371"
+         alt="Research overview. Capacity connects compression and growth, modularity connects growth and reasoning, recurrence connects reasoning and sequence modeling, and memory connects sequence modeling and compression. Open the PDF.">
+  </a>
+
+  <nav class="research-contents" id="directions" aria-labelledby="directions-title">
+    <h2 id="directions-title">Research directions</h2>
+    <ol>
+      <li><a href="#compression">Neural network compression</a></li>
+      <li><a href="#modularity">Modular deep learning and neural network growth</a></li>
+      <li><a href="#sequences">Efficient long sequence modeling</a></li>
+      <li><a href="#reasoning">Neuro-symbolic reasoning</a></li>
+    </ol>
+  </nav>
+
+  <article id="compression" aria-labelledby="compression-title">
+    <h2 id="compression-title">1. Neural network compression</h2>
+    <p class="research-question"><em>How much computation do neural networks really need?</em></p>
+    <p>
+      Imagine laying a regular grid over the photograph of the bicycle. A standard Vision 
+      Transformer (ViT) turns each 2D patch into a 1D vector, called a <strong>token</strong>, 
+      and processes the input sequence of these tokens at every layer. A region of clear sky 
+      gets as many tokens as an equally large region filled with spokes. That is a quite 
+      expensive way to represent the sky isn't it?
+    </p>
+
+    <h3>Not all tokens are created equal</h3>
+    <p>
+      In my doctoral work, I looked at how we could shorten this sequence as it travels
+      through the network <a href="#ref-haroun-thesis">(Haroun, 2025)</a>. We first used
+      cosine similarity to decide which neighboring tokens to merge
+      <a href="#ref-haroun-2024">(Haroun et al., 2024)</a>. We then let each token serve
+      as a reference for merging its most similar neighbors. By repeating this process
+      across layers, we let the grouping evolve as the network learns to represent larger
+      parts of the scene <a href="#ref-haroun-2025">(Haroun et al., 2025)</a>.
+    </p>
+    <p>
+      Things get trickier in semantic segmentation, where every pixel needs a label. If we
+      merge the rim of the wheel with the road behind it, how do we recover the boundary?
+      We group patches into regions of varying sizes and let tokens exit early once the
+      model is confident about their labels <a href="#ref-proust-2025">(Proust et al., 2025)</a>.
+      The deeper layers can then concentrate on the regions where the prediction is still
+      uncertain. We studied which tokens exit early at high resolutions
+      <a href="#ref-szczepanski-2026">(Szczepanski et al., 2026)</a>.
+    </p>
+
+    {% include research-figure.html image=""
+       title="Adaptive token reduction"
+       caption="A uniform patch grid and the regions that remain after successive merges." %}
+
+    <h3>An information-theoretic perspective</h3>
+    <p>
+      There’s another kind of redundancy that only becomes apparent when you look across images.
+      Pick a single entry in an attention matrix and watch its value as you feed the model
+      different photographs. How often do you really need to recompute it? That’s a question I’ve
+      been exploring with my collaborator
+      <a href="https://dblp.org/pid/405/5029.html" target="_blank" rel="noopener">Lucas Maisonnave</a>.
+    </p>
+    <p>
+      We estimate the Shannon entropy of each entry’s distribution across a calibration set.
+      A weight can be large enough to matter and still be remarkably predictable. That makes
+      it a good candidate for replacement by its mean.
+    </p>
+    <p>
+      We can take this one step further with <strong>quantization</strong>. How precisely do we
+      need to store those means? On ImageNet-1K, we fixed the 20% of entries with the lowest
+      entropy and stored them at 4-bit precision. Our quantized DeiT-Base model achieved
+      75.64% top-1 accuracy, compared with 75.31% for the 4-bit RepQ-ViT baseline
+      <a href="#ref-maisonnave-2025">(Maisonnave &amp; Haroun et al., 2025)</a>.
+    </p>
+
+    {% include research-figure.html image=""
+       title="Attention across images"
+       caption="Two heads in the same layer can differ considerably in how much their weights vary from one image to the next." %}
+
+    <h3>Towards sparse computation</h3>
+    <p>
+      So far, the goal has been to save computation at inference time. I’m also interested in
+      <strong>sparse training</strong> for language models, where we’d like to learn which
+      parts of the network to activate as we train it. There’s a subtle feedback loop here.
+      A group of neurons that rarely gets selected also gets fewer opportunities to learn.
+      How do we give it a chance to become useful in the first place?
+    </p>
+
+    <footer>
+      <a href="#directions">Back to directions ↑</a>
+    </footer>
+  </article>
+
+  <article id="modularity" aria-labelledby="modularity-title">
+    <h2 id="modularity-title">2. Modular deep learning and neural network growth</h2>
+    <p class="research-question"><em>Can neural networks learn to organize themselves?</em></p>
+    <p>
+      Suppose I draw four boxes around four groups of neurons in a layer and call them modules.
+      You’d be quite right to ask what, if anything, those boxes mean. I’d like to know whether
+      the groups develop distinct roles, how they acquire them and what happens if we take one away.
+    </p>
+
+    <h3>Competition and the emergence of specialization</h3>
+    <p>
+      In joint work with <a href="https://orcid.org/0009-0004-0481-2644">Baptiste Rossigneux</a>,
+      we let groups of neurons compete for each input. We use the energy of their activations
+      to choose which group passes its output to the next layer. A slight advantage early
+      in training can snowball until one group wins almost every time.
+    </p>
+    <p>
+      To avoid this collapse, we control <strong>entropy at two scales</strong>. For each
+      image, we encourage a decisive choice by lowering the entropy of the routing distribution.
+      Across a batch, we raise the entropy of the average distribution to spread the work
+      among groups. The classifier sees the labels, but the routing objective never tells a
+      group to specialize in dogs or vehicles. In our ImageNet-100 experiments, preferences
+      like these emerged during training <a href="#ref-rossigneux-2026">(Rossigneux &amp; Haroun, 2026)</a>.
+    </p>
+
+    {% include research-figure.html image=""
+       title="Sparse competition"
+       caption="The routing decision for one image and the class preferences that emerge across many images." %}
+
+    <h3>What does a module actually do?</h3>
+    <p>
+      Seeing a group light up for dogs is intriguing. I find it even more informative to switch
+      it off. In one ImageNet-100 experiment, we took turns disabling each of four modules
+      in the second fully connected layer. On average, accuracy fell by about 22 percentage
+      points for the classes most often routed to the disabled module, and by 11 points for
+      the remaining classes <a href="#ref-rossigneux-2026">(Rossigneux &amp; Haroun, 2026)</a>.
+    </p>
+    <p>
+      That gap tells us which predictions depend most on the module. To understand
+      how they depend on it, I’d like to trace the computation back through
+      the network. Does the module detect a particular visual feature or combine features
+      already computed elsewhere? This is where my interest in modularity meets
+      <strong>mechanistic interpretability</strong>.
+    </p>
+
+    <h3>Growing neural networks</h3>
+    <p>
+      Once groups specialize, why give them all the same number of neurons? In the same work,
+      we let the network learn the effective width of each module within a layer of fixed size.
+      I’d like to take that idea a step further and ask when the layer itself should grow.
+    </p>
+    <p>
+      Imagine a module that keeps confusing two families of inputs. Before adding neurons,
+      I’d want to understand how those inputs are distributed in its representation space.
+      We could use <strong>optimal transport</strong>, for instance, to measure how far
+      each distribution shifts over the course of training. Could their geometry help us decide
+      whether to widen the module, split it in two or simply give it more time to learn?
+    </p>
+
+    {% include research-figure.html image=""
+       title="Two possible responses to a bottleneck"
+       caption="A module could gain capacity or split into two more specialized groups." %}
+
+    <footer>
+      <a href="#directions">Back to directions ↑</a>
+    </footer>
+  </article>
+
+  <article id="sequences" aria-labelledby="sequences-title">
+    <h2 id="sequences-title">3. Efficient long sequence modeling</h2>
+    <p class="research-question"><em>How much of the past should a model remember?</em></p>
+    <p>
+      Imagine taking notes during an hour-long seminar. You have a single index card, and
+      I get to ask you a question at the end. You might do very well if I ask about the main
+      idea. Things get a little awkward if I ask which dataset the speaker mentioned just
+      before the coffee break.
+    </p>
+    <p>
+      This is what draws me to long sequences. In a causal model, the moment you have to
+      decide what to keep often comes long before you know what you’ll need it for.
+    </p>
+
+    <h3>Beyond quadratic attention</h3>
+    <p>
+      Think of the seminar transcript as a sequence of <var>n</var> tokens. In full causal
+      self-attention, each token can query every token up to and including itself. That gives
+      us <var>n</var>(<var>n</var> + 1)/2 query–key pairs. Double the length of the transcript
+      and you’ve roughly quadrupled the number of comparisons.
+    </p>
+    <p>
+      <strong>Sparse attention</strong> reduces that cost by choosing which pairs to evaluate.
+      A sliding window, for instance, gives you access to the most recent tokens. What I find
+      particularly appealing about <strong>linear attention</strong> is that we can change
+      the order of the computation. With a suitable similarity function, we can combine past
+      keys and values into a running summary before the next query even arrives
+      <a href="#ref-katharopoulos-2020">(Katharopoulos et al., 2020)</a>.
+    </p>
+
+    {% include research-figure.html image=""
+       title="Three ways to read a sequence"
+       caption="Full attention compares all eligible pairs, sparse attention selects a subset, and linear attention can query a shared state." %}
+
+    <h3>Memory and recurrence</h3>
+    <p>
+      Here’s where attention starts to look like a recurrent network. Suppose we measure the
+      similarity between a query and a key by taking their dot product after applying a
+      feature map φ to both. We can then update a memory matrix <var>S</var> with a single
+      outer product for each new key <var>k</var> and value <var>v</var>.
+    </p>
+    <div class="research-equation" role="math" aria-label="Add the outer product of the current key features and value to the previous memory matrix.">
+      <var>S</var><sub>t</sub> = <var>S</var><sub>t−1</sub> + φ(<var>k</var><sub>t</sub>) <var>v</var><sub>t</sub><sup>⊤</sup>
+    </div>
+    <p>
+      To read from memory, we multiply this matrix on the left by φ(<var>q</var>)<sup>⊤</sup>.
+      Each value then contributes in proportion to how closely its key matches the query
+      <var>q</var>. A second running sum of key features supplies the normalization.
+      With fixed feature and value dimensions, the state occupies the same amount of memory
+      whether you’ve read one paragraph or a whole book.
+    </p>
+    <p>
+      The catch is <strong>interference</strong>. If two very similar keys point to different
+      dataset names, a query can retrieve a mixture of the two. I’m interested in whether a model
+      can learn which associations need a separate place in memory and which ones it can safely
+      combine. It’s a version of the token merging problem in which the next question is still
+      unknown.
+    </p>
+
+    {% include research-figure.html image=""
+       title="Memory over time"
+       caption="Similar keys can interfere when a later query needs to recover one specific value." %}
+
+    <footer>
+      <a href="#directions">Back to directions ↑</a>
+    </footer>
+  </article>
+
+  <article id="reasoning" aria-labelledby="reasoning-title">
+    <h2 id="reasoning-title">4. Neuro-symbolic reasoning</h2>
+    <p class="research-question"><em>What does it mean for a neural network to reason?</em></p>
+    <p>
+      Lina is older than Sam, and Sam is older than Jo. You can tell me who’s older, Lina or Jo,
+      even though I’ve left out everyone’s age. Now try the same trick with “knows”. Lina knows
+      Sam, and Sam knows Jo. Does Lina know Jo?
+    </p>
+    <p>
+      I like this little example because the sentences have almost identical structures, yet
+      the inference depends on a property of the relation itself. “Older than” is
+      <strong>transitive</strong>. With “knows”, we simply don’t have enough information.
+    </p>
+
+    <h3>Learning abstract representations</h3>
+    <p>
+      The symbolic part is easy to write down. For a transitive relation <var>R</var>, we can
+      infer <var>R</var>(a, c) from <var>R</var>(a, b) and <var>R</var>(b, c). What I’d love
+      to understand is how a neural network might acquire this abstraction through training
+      and how we could recognize it in the geometry of its <strong>embedding space</strong>.
+    </p>
+    <p>
+      One place to start is to change the names, reverse the order of the sentences or express
+      the same facts using “younger than”. Which aspects of the representation change with the
+      wording, and which ones still let us recover the same ordering?
+    </p>
+
+    {% include research-figure.html image=""
+       title="From sentences to relations"
+       caption="Different wordings can express the same ordering while assigning different grammatical roles to each person." %}
+
+    <h3>Compositionality and modular reasoning</h3>
+    <p>
+      Notice what happens to Sam in the original example. Sam fills the second argument of
+      the first relation and the first argument of the second. To link the facts, the model
+      has to keep track of who fills each role. This is the <strong>binding problem</strong>
+      in miniature.
+    </p>
+    <p>
+      This brings me back to modularity. In visual question answering, the structure of a
+      question can guide how a network combines modules
+      <a href="#ref-andreas-2016">(Andreas et al., 2016)</a>. Could a network learn an operation
+      that composes two relations and reuse it to order people by age, events by date or objects
+      by size? If we found a module that seemed to do this, I’d want to switch it off. Could the model still
+      recall both facts individually while losing the ability to combine them?
+    </p>
+
+    <h3>Reasoning as iterative computation</h3>
+    <p>
+      Once you can compose two relations, there’s a natural experiment to try. Train a model
+      on short chains, give it a longer one and let it apply the same operation repeatedly.
+      Each step has to leave behind an intermediate result that the next step can use. I’m
+      curious whether a recurrent model can learn to do that reliably, and how it decides
+      when it has enough information to stop.
+    </p>
+
+    {% include research-figure.html image=""
+       title="Iterative reasoning"
+       caption="Each application of a shared operation extends the ordering by one link." %}
+
+    <p>
+      Think back to the bicycle. There, I wanted to know where a network could afford to do
+      less work. Here I’m just as interested in whether it can recognize when a question
+      deserves a few more steps.
+    </p>
+
+    <footer>
+      <a href="#directions">Back to directions ↑</a>
+    </footer>
+  </article>
+
+  <section id="references" aria-labelledby="references-title">
+    <h2 id="references-title">References</h2>
+    <ul role="list">
+      <li id="ref-andreas-2016">
+        Andreas, J., Rohrbach, M., Darrell, T., &amp; Klein, D. (2016).
+        <a href="https://www.cv-foundation.org/openaccess/content_cvpr_2016/html/Andreas_Neural_Module_Networks_CVPR_2016_paper.html" target="_blank" rel="noopener">Neural module networks</a>.
+        In <em>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</em> (pp. 39–48).
+      </li>
+      <li id="ref-haroun-thesis">
+        <b>Haroun, K.</b> (2025).
+        <em><a href="https://theses.fr/2025COAZ4006" target="_blank" rel="noopener">Exploring dynamic compression in Vision Transformers for image classification</a></em>
+        [Doctoral dissertation, Université Côte d’Azur].
+      </li>
+      <li id="ref-haroun-2025">
+        <b>Haroun, K.</b>, Allenet, T., Ben Chehida, K., &amp; Martinet, J. (2025).
+        <a href="https://doi.org/10.5220/0013284100003912" target="_blank" rel="noopener">Dynamic hierarchical token merging for Vision Transformers</a>.
+        In <em>Proceedings of the 20th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications (VISAPP)</em> (Vol. 3, pp. 677–684).
+      </li>
+      <li id="ref-haroun-2024">
+        <b>Haroun, K.</b>, Martinet, J., Ben Chehida, K., &amp; Allenet, T. (2024).
+        <a href="https://hal.science/hal-04781040/" target="_blank" rel="noopener">Leveraging local similarity for token merging in Vision Transformers</a>.
+        In <em>Proceedings of the 31st International Conference on Neural Information Processing (ICONIP)</em> (pp. 286–300).
+      </li>
+      <li id="ref-katharopoulos-2020">
+        Katharopoulos, A., Vyas, A., Pappas, N., &amp; Fleuret, F. (2020).
+        <a href="https://proceedings.mlr.press/v119/katharopoulos20a.html" target="_blank" rel="noopener">Transformers are RNNs: Fast autoregressive transformers with linear attention</a>.
+        In <em>Proceedings of the 37th International Conference on Machine Learning (ICML)</em> (Vol. 119, pp. 5156–5165).
+      </li>
+      <li id="ref-maisonnave-2025">
+        Maisonnave, L., <b>Haroun, K.</b>, &amp; Pégeot, T. (2025).
+        <a href="https://openaccess.thecvf.com/content/ICCV2025W/BiVision/papers/Maisonnave_Exploiting_Information_Redundancy_in_Attention_Maps_for_Extreme_Quantization_of_ICCVW_2025_paper.pdf" target="_blank" rel="noopener">Exploiting information redundancy in attention maps for extreme quantization of Vision Transformers</a>.
+        In <em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</em> (pp. 4033–4041).
+      </li>
+      <li id="ref-proust-2025">
+        Proust, M., Poreba, M., Szczepanski, M., &amp; <b>Haroun, K.</b> (2025).
+        <a href="https://doi.org/10.5220/0013132800003912" target="_blank" rel="noopener">STEP: SuperToken and early-pruning for efficient semantic segmentation</a>.
+        In <em>Proceedings of the 20th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications (VISAPP)</em> (Vol. 3, pp. 50–61).
+      </li>
+      <li id="ref-rossigneux-2026">
+        Rossigneux, B., &amp; <b>Haroun, K.</b> (2026).
+        <a href="https://www.bmva.org/bmvc/2026/proceedings/papers/paper_01292.html" target="_blank" rel="noopener">Sparse competition during training for the emergence of specialized modules</a>.
+        In <em>Proceedings of the 37th British Machine Vision Conference (BMVC)</em>. BMVA Press.
+      </li>
+      <li id="ref-szczepanski-2026">
+        Szczepanski, M., Poreba, M., &amp; <b>Haroun, K.</b> (2026).
+        <a href="https://link.springer.com/article/10.1007/s42979-025-04707-6" target="_blank" rel="noopener">Where do tokens go? Understanding pruning behaviors in STEP at high resolutions</a>.
+        <em>SN Computer Science, 7</em>(2), Article 137.
+      </li>
+    </ul>
+  </section>
+</div>
