@@ -1,0 +1,33 @@
+<nav aria-label="Resume sections">
+  <ul class="timeline">
+    {% for section in site.data.cv %}
+      <li><a href="#{{ section.title | slugify }}"><span class="badge-toc">{{ section.title }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>
+<div class="cv">
+  {% for section in site.data.cv %}
+    <section class="card" id="{{ section.title | slugify }}">
+      <h2>{{ section.title }}</h2>
+      {% for entry in section.entries %}
+        <div class="list-group-item">
+          <span class="badge">{{ entry.date }}</span>
+          <div>
+            <h3>{{ entry.role }}</h3>
+            <div class="institution">{{ entry.institution }}</div>
+            {% if entry.details %}
+              <ul>
+                {% for detail in entry.details %}<li>{{ detail }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+      {% if section.items %}
+        <ul>
+          {% for item in section.items %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>

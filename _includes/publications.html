@@ -1,0 +1,31 @@
+{% assign papers = site.data.publications %}
+{% if include.selected %}
+  {% assign papers = papers | where: "selected", true %}
+{% endif %}
+{% assign years = papers | group_by: "year" %}
+<div class="publications">
+  {% for year in years %}
+    <h2 class="bibliography">{{ year.name }}</h2>
+    <ol class="bibliography">
+      {% for paper in year.items %}
+        <li>
+          {% include figure.html image=paper.figure alt=paper.title %}
+          <div>
+            <a class="title" href="{{ paper.url | relative_url | escape }}" target="_blank" rel="noopener">{{ paper.title }}</a>
+            <div class="author">{{ paper.authors }}</div>
+            <div class="periodical">{{ paper.venue }}</div>
+            {% assign paper_link = paper.pdf | default: paper.url %}
+            <a class="paper-link" href="{{ paper_link | relative_url | escape }}" target="_blank" rel="noopener"
+               aria-label="Open {{ paper.title | escape }}">
+              {% if paper.pdf or paper_link contains '.pdf' %}PDF{% else %}HTML{% endif %}
+            </a>
+            {% if paper.doi %}
+              <a class="paper-link" href="https://doi.org/{{ paper.doi | escape }}" target="_blank" rel="noopener"
+                 aria-label="DOI for {{ paper.title | escape }}">DOI</a>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% endfor %}
+</div>

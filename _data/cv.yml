@@ -1,0 +1,192 @@
+- title: Research Experience
+  entries:
+  - role: Assistant Professor (Maître de Conférences)
+    date: Nov 2026 - Present
+    institution: LIPADE Laboratory - Université Paris Cité, France
+    details:
+    - <strong>Teaching:</strong> Machine Learning, Computer Science, Programming
+    - <strong>Research:</strong> Neural Network Compression, Reasoning Models, Mechanistic Interpretability
+  - role: Assistant Professor (Non-tenured)
+    date: Sep 2025 - Oct 2026
+    institution: LIASD Laboratory - Université Paris 8, France
+    details:
+    - <strong>Teaching:</strong> Machine Learning, Image/Signal Processing, Information Theory, Complexity
+      Theory
+    - <strong>Research:</strong> Neural Network Compression (Quantization, Sparsity), Fairness and
+      Biases in LLMs
+  - role: Ph.D. Candidate
+    date: Mar 2022 - May 2025
+    institution: CEA Paris-Saclay - Université Paris-Saclay, France
+    details:
+    - <strong>Supervisors:</strong> Dr. Karim Ben Chehida, Dr. Thibault Allenet, Pr. Jean Martinet
+    - <strong>Thesis:</strong> Exploring dynamic compression in Vision Transformers for image classification
+  - role: Deep Learning & Computer Vision Engineer
+    date: Mar 2021 - Sep 2021
+    institution: SNCF, France
+  - role: Research Internship
+    date: Jun 2020 - Nov 2020
+    institution: LISV - Université Paris-Saclay, France
+    details:
+    - <strong>Supervisor:</strong> Pr. Sylvain Chevallier
+    - <strong>Topic:</strong> Deep learning for unsupervised anomaly detection in time series
+  - role: Research Assistant
+    date: Oct 2019 - Mar 2020
+    institution: LISV - Université Paris-Saclay, France
+    details:
+    - <strong>Supervisor:</strong> Pr. Sylvain Chevallier
+    - <strong>Topic:</strong> Transfer learning for Brain-Computer Interfaces (BCI) using Riemannian similarities
+- title: Education
+  entries:
+  - role: Ph.D. in Computer Science
+    date: Mar 2022 - May 2025
+    institution: EDSTIC Université Côte d'Azur, France
+    details:
+    - <strong>Director:</strong> Pr. Jean Martinet
+    - <strong>Thesis:</strong> Exploring dynamic compression in Vision Transformers for image classification
+  - role: M.S. in Computer Science
+    date: Sep 2020 - Sep 2021
+    institution: Université Claude Bernard Lyon 1, France
+  - role: M.S. in Robotics, Signal & Image Processing
+    date: Sep 2018 - Nov 2020
+    institution: Université Paris-Saclay, France
+  - role: 'B.S. in Applied Mathematics, Option: Control Theory'
+    date: Sep 2016 - Jun 2018
+    institution: University of Bejaia, Algeria
+  - role: 'Preparatory classes for engineering schools, Option: Math-Physics'
+    date: Sep 2014 - Jun 2016
+    institution: EPST Annaba, Algeria
+- title: Teaching
+  entries:
+  - role: Databases — TD (L1)
+    date: '2026'
+    institution: Mathematics, Université Paris 8, France
+    details:
+    - <strong>Responsible:</strong> Julien Lavauzelle
+    - <strong>Volume:</strong> 22.5h Course, 22.5h TD (56 HEqTD)
+    - <strong>Function:</strong> ATER
+  - role: Signals, Images and Biometrics — Course (M2)
+    date: '2026'
+    institution: Mathematics — Cybersecurity and Data Science track, Université Paris 8, France
+    details:
+    - <strong>Responsible:</strong> Larbi Boubchir
+    - <strong>Volume:</strong> 9h Course, 4h TD (18 HEqTD)
+    - <strong>Function:</strong> ATER
+  - role: Artificial Intelligence Learning Techniques — Course (M1)
+    date: '2025'
+    institution: Master Computer Science — IIA track, Université Paris 8, France
+    details:
+    - <strong>Responsible:</strong> Madjid Maidi
+    - <strong>Volume:</strong> 21h Course, 9h TD (41 HEqTD)
+    - <strong>Function:</strong> ATER
+  - role: Formal Languages, Models of Computation, Complexity and Computability — Course (M1)
+    date: '2025'
+    institution: Master Computer Science — IIA track, Université Paris 8, France
+    details:
+    - <strong>Responsible:</strong> Madjid Maidi
+    - <strong>Volume:</strong> 21h Course, 9h TD (41 HEqTD)
+    - <strong>Function:</strong> ATER
+  - role: Probability and Statistics for Information Theory — Course (M1)
+    date: '2025'
+    institution: Master Computer Science — IBD track, Université Paris 8, France
+    details:
+    - <strong>Responsible:</strong> Youcef Touati
+    - <strong>Volume:</strong> 21h Course, 9h TD (41 HEqTD)
+    - <strong>Function:</strong> ATER
+  - role: Algorithmics in C (IN103) — TD
+    date: '2025'
+    institution: 1st year engineering cycle, ENSTA Paris, France
+    details:
+    - <strong>Responsible:</strong> Alexandre Chapoutot
+    - <strong>Volume:</strong> 15h TD (12 HEqTD)
+    - <strong>Function:</strong> Contractual
+  - role: Artificial Intelligence and Data (IA101) — TD
+    date: '2024'
+    institution: 1st year engineering cycle, ENSTA Paris, France
+    details:
+    - <strong>Responsible:</strong> Philippe Xu
+    - <strong>Volume:</strong> 16h TD (14 HEqTD)
+    - <strong>Function:</strong> Contractual
+  - role: Algorithmics in C (IN103) — TD
+    date: '2024'
+    institution: 1st year engineering cycle, ENSTA Paris, France
+    details:
+    - <strong>Responsible:</strong> Alexandre Chapoutot
+    - <strong>Volume:</strong> 16h TD (13 HEqTD)
+    - <strong>Function:</strong> Contractual
+  - role: Algorithmics in C (IN103) — TD
+    date: '2023'
+    institution: 1st year engineering cycle, ENSTA Paris, France
+    details:
+    - <strong>Responsible:</strong> Alexandre Chapoutot
+    - <strong>Volume:</strong> 18h TD (12 HEqTD)
+    - <strong>Function:</strong> Contractual
+- title: Supervision
+  entries:
+  - role: Research Internships
+    date: Apr 2026 – Sep 2026
+    institution: Sarah Benmessai – M1 Internship – 5 months
+    details:
+    - <strong>Topic:</strong> Reducing biases in language models
+  - role: Research Internships
+    date: Feb 2026 – Aug 2026
+    institution: Aicha Zenakhri – M2 Internship – 6 months
+    details:
+    - <strong>Topic:</strong> Ultra-low precision quantization of language models by orthogonal preconditioning
+      and outlier attenuation
+  - role: Research Internships
+    date: Jan 2026 – Aug 2026
+    institution: Manel Zitouni – M2 Internship – 6 months
+    details:
+    - <strong>Topic:</strong> Sparsification of neural networks using informational measures
+  - role: Research Internships
+    date: May 2024 – Oct 2024
+    institution: Mathilde Proust – M2 Internship – 6 months
+    details:
+    - <strong>Topic:</strong> Pruning and dynamic token merging in Vision Transformers for semantic segmentation
+- title: Funding
+  entries:
+  - role: Winner with the project "Lightness, Efficiency, Adaptability, Frugality (LEAF)"
+    date: Feb 2026
+    institution: Université Paris 8 Research AAP 2026
+    details:
+    - <strong>Funding:</strong> 4800 euros
+    - <strong>Details:</strong> Benefits from the Tremplin label and will be accompanied by the project engineering
+      service of the DSR to submit an ANR/JCJC project. Allowed recruiting Aicha Zenakhri for an internship.
+  - role: 'AAP Fond Vert: Winner with the project "for frugal and transparent AI"'
+    date: Jan 2026
+    institution: Centre Interdisciplinaire des Innovations Écologiques et Sociales (CITIES), Université Paris
+      8
+    details:
+    - <strong>Funding:</strong> 4600 euros
+    - <strong>Details:</strong> Allowed recruiting Sarah Benmessai, Master 1 student, for a 4-month internship
+      to work on part of the project between February and September 2026.
+  - role: Laboratory funding for a 6-month internship on sparsity of language models using informational measures
+    date: Sep 2025
+    institution: LIASD Laboratory, Université Paris 8
+    details:
+    - <strong>Details:</strong> Allowed recruiting Manel Zitouni for an internship.
+- title: Services and Reviewing
+  entries:
+  - role: IEEE International Conference on Image Processing (ICIP)
+    date: '2026'
+    institution: 3 articles reviewed
+  - role: Conference on Parsimony and Learning (CPAL)
+    date: '2026'
+    institution: 3 articles reviewed
+  - role: International Conference on Computer Vision (ICCV)
+    date: '2025'
+    institution: 6 articles reviewed
+- title: Technical Skills
+  items:
+  - <strong>Programming:</strong> Python, C/C++, Julia, Matlab
+  - <strong>Frameworks:</strong> PyTorch, TensorFlow, Keras
+  - <strong>Tools:</strong> Git, Docker
+- title: Languages
+  items:
+  - <strong>French:</strong> Fluent
+  - <strong>English:</strong> Fluent
+  - <strong>Spanish:</strong> Intermediate
+- title: Hobbies
+  items:
+  - Classical guitar (18 years, including 6 years at the conservatory)
+  - Basketball (14 years)

@@ -1,0 +1,60 @@
+---
+layout: default
+---
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title"><strong>{{ site.first_name }}</strong> {{ site.last_name }}</h1>
+    <p class="desc">{{ page.subtitle }}</p>
+  </header>
+  <article>
+    <div class="profile float-right">
+      <img class="rounded z-depth-1" src="{{ page.profile | relative_url }}" alt="Profile photo of {{ site.title }}" width="1064" height="1223">
+      <address class="address">
+        <a href="{{ '/contact.html' | relative_url }}">{% include office.html %}</a>
+      </address>
+    </div>
+    {{ content }}
+    <details>
+      <summary>Bio</summary>
+      {% include background.html %}
+    </details>
+    <section class="research">
+      <h2><a href="{{ '/research.html' | relative_url }}">Research</a></h2>
+      {% if page.research_figure %}
+        <a class="research-overview" href="{{ page.research_figure_pdf | default: page.research_figure | relative_url }}" target="_blank" rel="noopener">
+          <img class="rounded" src="{{ page.research_figure | relative_url }}" width="971" height="371"
+               alt="Efficient, interpretable and adaptive AI connects neural network compression and growth, efficient long sequence modeling and neuro-symbolic reasoning through capacity, modularity, recurrence and memory. Open diagram as PDF.">
+        </a>
+      {% endif %}
+      {% include interests.html %}
+    </section>
+    <section class="collaborations">
+      <h2>Collaborations</h2>
+      {% include collaborations.html %}
+    </section>
+    <h2>News</h2>
+    <dl class="news">
+      <dt><time datetime="{{ page.news_date }}">{{ page.news_date | date: "%b %-d, %Y" }}</time></dt>
+      <dd class="announcement">{{ page.news }}</dd>
+    </dl>
+    {% if site.posts.size > 0 %}
+      <h2>Latest posts</h2>
+      <dl class="news">
+        {% for post in site.posts limit:3 %}
+          <dt>{{ post.date | date: "%b %-d, %Y" }}</dt>
+          <dd><a href="{{ post.url | relative_url }}">{{ post.title }}</a></dd>
+        {% endfor %}
+      </dl>
+    {% endif %}
+    <h2><a href="{{ '/publications.html' | relative_url }}">Selected publications</a></h2>
+    {% include publications.html selected=true %}
+    <div class="social">
+      {% for link in page.links %}
+        <a href="{{ link.url | escape }}" target="_blank" rel="noopener">
+          {% include icons/{{ link.icon }}.svg %}
+          {{ link.name }}
+        </a>
+      {% endfor %}
+    </div>
+  </article>
+</div>

@@ -1,0 +1,92 @@
+- year: 2026
+  title: Sparse Competition During Training for the Emergence of Specialized Modules.
+  authors: Rossigneux, B., & <b>Haroun, K.</b> (2026).
+  venue: In Proceedings of the 37th British Machine Vision Conference (BMVC 2026). BMVA Press.
+  url: https://bmvc2026.bmva.org/proceedings/papers/paper_01292/
+  pdf: https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01292.pdf
+  doi: 10.5244/C.40.309
+  selected: true
+  figure: /assets/publication_figures/scm_figure.pdf
+- year: 2026
+  title: 'Sparse Attention to Emotion: Efficient Facial Emotion Recognition via Token Reduction.'
+  authors: Zitouni, A. M.*, Zenakhri, A.*, <b>Haroun, K.</b>*, & Boubchir, L. (2026).
+  venue: In 2026 IEEE International Conference on Image Processing (ICIP) (pp. 1–6). IEEE.
+  url: https://ieeexplore.ieee.org/document/11630217
+  pdf: /assets/files/conference-paper.pdf
+  doi: 10.1109/ICIP61757.2026.11630217
+  selected: false
+  figure: /assets/publication_figures/SAE_figure.svg
+- year: 2026
+  title: Where Do Tokens Go? Understanding Pruning Behaviors in STEP at High Resolutions.
+  authors: Szczepanski, M., Poreba, M., <b>Haroun, K.</b> (2026).
+  venue: SN Computer Science, 7(2), 137.
+  url: https://link.springer.com/article/10.1007/s42979-025-04707-6
+  selected: false
+  figure: /assets/publication_figures/step_sncs_figure.png
+- year: 2026
+  title: 'Optimising ViT for Edge Deployment: Hybrid Token Reduction for Efficient Semantic Segmentation.'
+  authors: Szczepanski, M., Poreba, M., <b>Haroun, K.</b> (2026).
+  venue: In Charting the Intelligence Frontiers Edge AI Systems Nexus (pp. 167-179). River Publishers.
+  url: https://www.taylorfrancis.com/chapters/oa-edit/10.1201/9788743808862-8/optimising-vit-edge-deployment-hybrid-token-reduction-efficient-semantic-segmentation-mathilde-proust-martyna-poreba-calvin-galagain-michal-szczepanski-karim-haroun
+  selected: false
+  figure: false
+- year: 2025
+  title: Exploiting Information Redundancy in Attention Maps for Extreme Quantization of Vision Transformers.
+  authors: Maisonnave, L.*, <b>Haroun, K.</b>*, & Pegeot, T., (2025).
+  venue: In Proceedings of the IEEE/CVF International Conference on Computer Vision (pp. 4033-4041).
+  url: https://openaccess.thecvf.com/content/ICCV2025W/BiVision/html/Maisonnave_Exploiting_Information_Redundancy_in_Attention_Maps_for_Extreme_Quantization_of_ICCVW_2025_paper.html
+  selected: true
+  figure: /assets/publication_figures/EAM_figure.png
+- year: 2025
+  title: Exploring Dynamic Compression in Vision Transformers for Image Classification
+  authors: <b>Haroun, K.</b> (2025).
+  venue: PhD thesis, Université Côte d’Azur. Defended May 27, 2025.
+  url: https://theses.fr/2025COAZ4006
+  pdf: https://theses.hal.science/tel-05307313/document
+  doi: 10.70675/bbf962e7z3123z469cza67azca76369d5161
+  selected: true
+  figure: false
+- year: 2025
+  title: 'Efficient Deep Learning for Biometrics: Overview, Challenges and Trends in Ear of Frugal AI.'
+  authors: <b>Haroun, K.</b>, Zitouni, A. M., Zenakhri, A., Guessoum, M. A., & Boubchir, L. (2025).
+  venue: In 2025 12th International Conference on Software Defined Systems (SDS) (pp. 45-52). IEEE.
+  url: https://ieeexplore.ieee.org/abstract/document/11409869/
+  selected: false
+  figure: false
+- year: 2025
+  title: Dynamic Hierarchical Token Merging for Vision Transformers.
+  authors: <b>Haroun, K.</b>, Allenet, T., Chehida, K. B., & Martinet, J. (2025).
+  venue: 'In Proceedings of the 20th International Joint Conference on Computer Vision, Imaging and Computer
+    Graphics Theory and Applications - Volume 3: VISAPP, ISBN 978-989-758-728-3, ISSN 2184-4321, pages 677-684.'
+  url: https://www.scitepress.org/Papers/2025/132841/132841.pdf
+  selected: false
+  figure: /assets/publication_figures/dhtm_figure.pdf.svg
+- year: 2025
+  title: 'STEP: SuperToken and Early-Pruning for Efficient Semantic Segmentation.'
+  authors: Proust, M., Poreba, M., Szczepanski, M., <b>Haroun, K.</b> (2025).
+  venue: 'In Proceedings of the 20th International Joint Conference on Computer Vision, Imaging and Computer
+    Graphics Theory and Applications - Volume 3: VISAPP, ISBN 978-989-758-728-3, ISSN 2184-4321, pages 50-61.'
+  url: https://www.scitepress.org/Papers/2025/131328/131328.pdf
+  selected: false
+  figure: /assets/publication_figures/step_figure.png
+- year: 2024
+  title: Leveraging local similarity for token merging in Vision Transformers.
+  authors: <b>Haroun, K.</b>, Martinet, J., Chehida, K. B., & Allenet, T. (2024, December).
+  venue: In ICONIP 2024-31th International Conference on Neural Information Processing.
+  url: https://hal.science/hal-04781040/
+  selected: true
+  figure: /assets/publication_figures/lotm_figure.pdf
+- year: 2024
+  title: 'From Near-Sensor to In-Sensor: A State-of-the-Art Review of Embedded AI Vision Systems.'
+  authors: Fabre, W., <b>Haroun, K.</b>, Lorrain, V., Lepecq, M., & Sicard, G.
+  venue: <em>Sensors</em>, 24(16), 5446.
+  url: https://www.mdpi.com/1424-8220/24/16/5446
+  selected: false
+  figure: /assets/publication_figures/review_figure.png
+- year: 2021
+  title: Minimizing subject-dependent calibration for BCI with Riemannian transfer learning.
+  authors: Khazem, S., Chevallier, S., Barthelemy, Q., <b>Haroun, K.</b>, & Nous, C.
+  venue: In 2021 10th International IEEE/EMBS Conference on Neural Engineering (NER) (pp. 523-526). IEEE.
+  url: https://ieeexplore.ieee.org/abstract/document/9441279/
+  selected: false
+  figure: false

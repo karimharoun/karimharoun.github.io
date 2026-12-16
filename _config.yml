@@ -1,0 +1,14 @@
+title: Karim Haroun
+first_name: Karim
+last_name: Haroun
+lang: en
+url: https://karimharoun.github.io
+baseurl: ""
+max_width: 800px
+sass:
+  style: compressed
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

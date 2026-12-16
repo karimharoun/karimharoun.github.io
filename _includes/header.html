@@ -1,0 +1,27 @@
+<header>
+  <nav id="navbar" class="navbar navbar-light" aria-label="Main">
+    <div class="container">
+      {% unless page.url == '/' %}
+        <a class="navbar-brand" href="{{ '/' | relative_url }}"><strong>{{ site.first_name }}</strong> {{ site.last_name }}</a>
+      {% endunless %}
+      <button class="navbar-toggler collapsed" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+      <ul class="navbar-nav" id="navbarNav">
+        {% assign links = site.pages | where_exp: "p", "p.nav_order != nil" | sort: "nav_order" %}
+        {% for p in links %}
+          <li class="nav-item{% if page.url == p.url %} active{% endif %}">
+            <a class="nav-link" href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+      <button id="light-toggle" type="button" aria-label="Dark mode" title="Toggle color theme">
+        {% include icons/moon.svg %}
+        {% include icons/sun.svg %}
+      </button>
+    </div>
+  </nav>
+  <progress max="1" value="0" aria-hidden="true"></progress>
+</header>

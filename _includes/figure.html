@@ -1,0 +1,27 @@
+{% if include.image %}
+  {% assign extension = include.image | split: '.' | last | downcase %}
+  {% if extension == 'pdf' %}
+    {% assign preview_path = include.image | append: '.svg' %}
+    {% assign preview = site.static_files | where: 'path', preview_path | first %}
+    <a class="figure-pdf" href="{{ include.image | relative_url | escape }}" target="_blank" rel="noopener"
+       aria-label="Open figure for {{ include.alt | escape }} (PDF)">
+      {% if preview %}
+        <img class="preview rounded z-depth-1" src="{{ preview_path | relative_url | escape }}" alt="{{ include.alt | escape }}" loading="lazy">
+      {% else %}
+        View figure (PDF)
+      {% endif %}
+    </a>
+  {% else %}
+    <img class="preview rounded z-depth-1" src="{{ include.image | relative_url | escape }}" alt="{{ include.alt | escape }}" loading="lazy">
+  {% endif %}
+{% elsif include.image == false %}
+  <div class="preview figure-space" aria-hidden="true"></div>
+{% else %}
+  <div class="preview placeholder rounded" aria-hidden="true">
+    <svg viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="1" y="1" width="34" height="26" rx="3"/>
+      <circle cx="11" cy="9" r="3"/>
+      <path d="M1 22l9-7 6 5 9-11 10 12"/>
+    </svg>
+  </div>
+{% endif %}
